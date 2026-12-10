@@ -4,7 +4,7 @@ Dayglass is a native SwiftUI day clock for iPad and iPhone running iOS or iPadOS
 
 ## Run on an iPad simulator
 
-1. Extract the project and open `Dayglass.xcodeproj` in Xcode 16 or later.
+1. Open `Dayglass.xcodeproj` in Xcode 16 or later.
 2. Select the **Dayglass** scheme and an **iPad Simulator** destination. Press **⌘R**.
 3. In the app, open the sliders button to set when daytime and nighttime begin. The initial schedule uses 07:00 and 19:00 local time. Alternatively, select **Sunrise & sunset**, tap **Use current location**, then **Done**. Dayglass calculates sun times on-device from the saved approximate location. Update the location after travelling.
 4. On the simulator or iPad Home Screen, touch and hold an empty area, choose **Edit → Add Widget** (or **+** on earlier releases), search for **Dayglass** and select a size. Launch the app once first.
@@ -21,6 +21,16 @@ For a quick visual comparison in Xcode, open `Dayglass/ContentView.swift` and sh
 ## App and widget behaviour
 
 - The app draws a live falling sand stream. The amount of sand in either chamber is based on local time, so closing and reopening the app catches up immediately.
-- Day and night change the colours and sun/moon indicator. The sand continues through both phases. Reduce Motion shows a still stream with the current fill level.
+- Daytime shows a bright sky with a sun and clouds. Nighttime shows a crescent moon and stars. The full-colour widgets use the same scenes. The sand continues through both phases. Reduce Motion shows a still stream with the current fill level.
 - The small widget shows the fraction of the day elapsed. The medium widget adds a system-rendered countdown to midnight. Both show the next lighting change and use scheduled sand snapshots roughly every 15 minutes, with entries at midnight and at lighting transitions. iPadOS controls when it displays them.
 - No third-party packages, server or API keys are required.
+
+## First App Store release
+
+1. Enrol in the [Apple Developer Program](https://developer.apple.com/programs/) and configure the bundle identifier, team and App Group as described above. Keep the chosen app identifier for later releases.
+2. In [App Store Connect](https://appstoreconnect.apple.com/apps), choose **Apps → + → New App**. Select **iOS** for this iPhone and iPad app, enter the display name, primary language and an internal SKU, and select the **Dayglass app** bundle identifier. The widget ships inside the app.
+3. Publish a privacy policy, enter its URL under **App Privacy**, and add an accessible link to the same policy in the app. Describe the optional location, local storage and how users can remove their data. Complete the App Privacy questionnaire for the shipping build. Apple treats [data processed only on-device](https://developer.apple.com/app-store/app-privacy-details/) as outside its definition of collection.
+4. Test the release candidate on an iPad. Check each sky using the **Schedule** setting, then check both sizes of the Home Screen widget. For submission, build with Xcode 26 or later and the iOS/iPadOS 26 SDK or later. The minimum supported device OS can stay at 17. Check [Apple’s submission requirements](https://developer.apple.com/support/upcoming-requirements/) before a later release.
+5. In Xcode select the **Dayglass** scheme and **Any iOS Device (arm64)** or a connected iPad. Choose **Product → Archive**. In **Window → Organizer → Archives**, select that archive, choose **Distribute App → TestFlight & App Store** and follow the upload prompts. Once processing finishes, you can install the build on your iPad through TestFlight.
+6. In the App Store version record, select the processed build. Add the description, category, age-rating answers, review contact, support URL, price, availability, and [screenshots for the supported iPad and iPhone displays](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/). Day and night make a useful screenshot pair.
+7. Choose manual release if you want to control the launch. Select **Add for Review**, then **Submit for Review**. After approval, release the version from App Store Connect if you chose manual release.
