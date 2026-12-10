@@ -19,7 +19,6 @@ struct ContentView: View {
                        animateGlass: scenePhase == .active && !showSettings,
                        openSettings: { showSettings = true })
         }
-        .preferredColorScheme(.dark)
         .sheet(isPresented: $showSettings) { SettingsView(settings: $settings) }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
@@ -59,9 +58,15 @@ private struct DayDisplay: View {
     let animateGlass: Bool
     let openSettings: () -> Void
 
-    private var tint: Color {
-        phase.isDay ? Color(red: 1.0, green: 0.78, blue: 0.48) : Color(red: 0.63, green: 0.83, blue: 1.0)
+    private var ink: Color {
+        phase.isDay ? Color(red: 0.04, green: 0.12, blue: 0.21) : .white
     }
+
+    private var tint: Color {
+        phase.isDay ? Color(red: 0.09, green: 0.23, blue: 0.31) : Color(red: 0.69, green: 0.85, blue: 1.0)
+    }
+
+    private var secondaryInk: Color { ink.opacity(phase.isDay ? 0.85 : 0.76) }
 
     var body: some View {
         GeometryReader { proxy in
@@ -73,7 +78,8 @@ private struct DayDisplay: View {
                 : min(contentWidth, min(480, max(185, proxy.size.height * 0.44)))
 
             ZStack {
-                SkyBackground(isDay: phase.isDay, tint: tint).ignoresSafeArea()
+                PhaseSky(isDay: phase.isDay, placement: wide ? .wide : .portrait)
+                    .ignoresSafeArea()
                 ScrollView {
                     VStack(alignment: .leading, spacing: 0) {
                         header
@@ -104,7 +110,8 @@ private struct DayDisplay: View {
                 .scrollBounceBehavior(.basedOnSize)
             }
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(ink)
+        .preferredColorScheme(phase.isDay ? .light : .dark)
     }
 
     private var header: some View {
@@ -120,8 +127,9 @@ private struct DayDisplay: View {
                 Image(systemName: "slider.horizontal.3")
                     .font(.body.weight(.medium))
                     .frame(width: 44, height: 44)
-                    .background(.white.opacity(0.07), in: Circle())
-                    .overlay { Circle().strokeBorder(.white.opacity(0.16), lineWidth: 1) }
+                    .foregroundStyle(ink)
+                    .background(.white.opacity(phase.isDay ? 0.38 : 0.07), in: Circle())
+                    .overlay { Circle().strokeBorder(ink.opacity(0.16), lineWidth: 1) }
             }
             .accessibilityLabel("Dayglass settings")
         }
@@ -129,7 +137,7 @@ private struct DayDisplay: View {
 
     private func instrument(size: CGFloat) -> some View {
         ZStack {
-            Dial(progress: progress, tint: tint)
+            Dial(progress: progress, tint: tint, ink: ink)
             HourglassView(progress: progress, isDay: phase.isDay, animated: animateGlass)
                 .frame(width: size * 0.64, height: size * 0.82)
         }
@@ -142,8 +150,11 @@ private struct DayDisplay: View {
             VStack(alignment: .leading, spacing: 6) {
                 Label(phase.isDay ? "Daytime" : "Nighttime",
                       systemImage: phase.isDay ? "sun.max.fill" : "moon.stars.fill")
-                    .foregroundStyle(tint)
+                    .foregroundStyle(ink)
                     .font(.headline)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 5)
+                    .background(.white.opacity(phase.isDay ? 0.44 : 0.10), in: Capsule())
                 Text(date, format: .dateTime.hour().minute())
                     .font(.system(size: wide ? 80 : 64, weight: .regular, design: .serif))
                     .monospacedDigit()
@@ -152,7 +163,7 @@ private struct DayDisplay: View {
                     .accessibilityLabel(Text("Local time, \(date, style: .time)"))
                 Text(date, format: .dateTime.weekday(.wide).day().month(.wide))
                     .font(.title3)
-                    .foregroundStyle(.white.opacity(0.78))
+                    .foregroundStyle(secondaryInk)
             }
 
             VStack(alignment: .leading, spacing: 14) {
@@ -167,7 +178,7 @@ private struct DayDisplay: View {
                 .accessibilityElement(children: .combine)
                 GeometryReader { track in
                     ZStack(alignment: .leading) {
-                        Capsule().fill(.white.opacity(0.13))
+                        Capsule().fill(ink.opacity(0.14))
                         Capsule().fill(LinearGradient(colors: [tint.opacity(0.56), tint],
                                                       startPoint: .leading, endPoint: .trailing))
                             .frame(width: max(0, track.size.width * CGFloat(progress)))
@@ -191,13 +202,14 @@ private struct DayDisplay: View {
             .padding(wide ? 22 : 18)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(
-                LinearGradient(colors: [.white.opacity(0.10), .white.opacity(0.035)],
+                LinearGradient(colors: [.white.opacity(phase.isDay ? 0.58 : 0.10),
+                                        .white.opacity(phase.isDay ? 0.32 : 0.035)],
                                startPoint: .topLeading, endPoint: .bottomTrailing),
                 in: RoundedRectangle(cornerRadius: 20, style: .continuous)
             )
             .overlay {
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
-                    .strokeBorder(.white.opacity(0.15), lineWidth: 1)
+                    .strokeBorder(.white.opacity(phase.isDay ? 0.65 : 0.15), lineWidth: 1)
             }
         }
     }
@@ -207,7 +219,7 @@ private struct DayDisplay: View {
         let minutes = Int(seconds / 60)
         let value = minutes < 1 ? "<1m" : (minutes < 60 ? "\(minutes)m" : "\(minutes / 60)h \(minutes % 60)m")
         return VStack(alignment: .leading, spacing: 4) {
-            Text("Until midnight").font(.subheadline).foregroundStyle(.white.opacity(0.7))
+            Text("Until midnight").font(.subheadline).foregroundStyle(secondaryInk)
             Text(value).font(.headline).monospacedDigit()
         }
         .accessibilityElement(children: .combine)
@@ -216,7 +228,7 @@ private struct DayDisplay: View {
     private var transition: some View {
         let label = phase.isDay ? (usesSun ? "Sunset" : "Night begins") : (usesSun ? "Sunrise" : "Day begins")
         return VStack(alignment: .leading, spacing: 4) {
-            Text(label).font(.subheadline).foregroundStyle(.white.opacity(0.7))
+            Text(label).font(.subheadline).foregroundStyle(secondaryInk)
             if let end = phase.end {
                 if end.timeIntervalSince(date) > 86400 {
                     Text(end, format: .dateTime.day().month(.abbreviated).hour().minute())
@@ -235,6 +247,7 @@ private struct DayDisplay: View {
 private struct Dial: View {
     let progress: Double
     let tint: Color
+    let ink: Color
 
     var body: some View {
         Canvas { context, size in
@@ -247,14 +260,14 @@ private struct Dial: View {
                                y: centre.y + CGFloat(sin(radians)) * radius)
             }
             let bounds = CGRect(x: centre.x - radius, y: centre.y - radius, width: radius * 2, height: radius * 2)
-            context.stroke(Path(ellipseIn: bounds), with: .color(.white.opacity(0.13)), lineWidth: 1)
+            context.stroke(Path(ellipseIn: bounds), with: .color(ink.opacity(0.19)), lineWidth: 1)
             for hour in 0..<48 {
                 let major = hour % 6 == 0
                 let fraction = Double(hour) / 48
                 var mark = Path()
                 mark.move(to: point(fraction, at: radius - 4))
                 mark.addLine(to: point(fraction, at: radius - (major ? 13 : 7)))
-                context.stroke(mark, with: .color(.white.opacity(major ? 0.38 : 0.17)), lineWidth: 1)
+                context.stroke(mark, with: .color(ink.opacity(major ? 0.50 : 0.24)), lineWidth: 1)
             }
             var arc = Path()
             arc.addArc(center: centre, radius: radius, startAngle: .degrees(-90),
@@ -269,38 +282,6 @@ private struct Dial: View {
     }
 }
 
-private struct SkyBackground: View {
-    let isDay: Bool
-    let tint: Color
-
-    var body: some View {
-        ZStack {
-            LinearGradient(colors: isDay
-                ? [Color(red: 0.14, green: 0.20, blue: 0.25), Color(red: 0.075, green: 0.104, blue: 0.15), Color(red: 0.09, green: 0.09, blue: 0.13)]
-                : [Color(red: 0.055, green: 0.085, blue: 0.16), Color(red: 0.028, green: 0.056, blue: 0.12), Color(red: 0.056, green: 0.082, blue: 0.14)],
-                startPoint: .topLeading, endPoint: .bottomTrailing)
-            GeometryReader { proxy in
-                let scale = max(proxy.size.height, proxy.size.width)
-                RadialGradient(colors: [tint.opacity(isDay ? 0.14 : 0.10), .clear],
-                               center: UnitPoint(x: 0.24, y: 0.44), startRadius: 0, endRadius: scale * 0.58)
-            }
-            Canvas { context, size in
-                // Deterministic positions keep the night sky still when the clock advances.
-                if !isDay {
-                    for index in 1...65 {
-                        let x = size.width * CGFloat((index * 179 + index * index * 3) % 997) / 997
-                        let y = size.height * CGFloat((index * 257 + index * index * 9) % 991) / 991
-                        let diameter: CGFloat = index.isMultiple(of: 7) ? 1.8 : 1
-                        let rect = CGRect(x: x, y: y, width: diameter, height: diameter)
-                        context.fill(Path(ellipseIn: rect), with: .color(.white.opacity(0.19)))
-                    }
-                }
-            }
-        }
-        .accessibilityHidden(true)
-    }
-}
-
 #if DEBUG
 struct DayDisplay_Previews: PreviewProvider {
     static var previews: some View {
@@ -309,7 +290,6 @@ struct DayDisplay_Previews: PreviewProvider {
             example(hour: 21).previewDisplayName("Night")
         }
         .previewInterfaceOrientation(.landscapeLeft)
-        .preferredColorScheme(.dark)
     }
 
     private static func example(hour: Int) -> some View {

@@ -30,6 +30,10 @@
 			isa = PBXBuildFile;
 			fileRef = 320B5D764E37F5B484AF953F /* DayCycle.swift */;
 		};
+		A92BFC138682E23891B24291 /* PhaseSky.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 7BF8BA1B577CAAED7FEC1B6E /* PhaseSky.swift */;
+		};
 		9BC029429D20C54BE7411282 /* Assets.xcassets in Resources */ = {
 			isa = PBXBuildFile;
 			fileRef = 88F08365B3B64080B642212E /* Assets.xcassets */;
@@ -53,6 +57,10 @@
 		586FC2073D22698C00CA93E0 /* DayCycle.swift in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = 320B5D764E37F5B484AF953F /* DayCycle.swift */;
+		};
+		19193E1F336E595CDD32578C /* PhaseSky.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 7BF8BA1B577CAAED7FEC1B6E /* PhaseSky.swift */;
 		};
 		6FDB087E537C4197ECE64304 /* PrivacyInfo.xcprivacy in Resources */ = {
 			isa = PBXBuildFile;
@@ -148,6 +156,12 @@
 			path = DayCycle.swift;
 			sourceTree = "<group>";
 		};
+		7BF8BA1B577CAAED7FEC1B6E /* PhaseSky.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = PhaseSky.swift;
+			sourceTree = "<group>";
+		};
 		2ACBF83D88CC7DB138EDCACF /* PrivacyInfo.xcprivacy */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = text.xml;
@@ -223,6 +237,7 @@
 			children = (
 				3CEE555351088559E293CAD2 /* TimerSettings.swift */,
 				320B5D764E37F5B484AF953F /* DayCycle.swift */,
+				7BF8BA1B577CAAED7FEC1B6E /* PhaseSky.swift */,
 				2ACBF83D88CC7DB138EDCACF /* PrivacyInfo.xcprivacy */,
 			);
 			path = Shared;
@@ -373,6 +388,7 @@
 				EDE9EF8C667BF1FB70901AE8 /* SettingsView.swift in Sources */,
 				724750992025F02AE1AACB2F /* TimerSettings.swift in Sources */,
 				35A06A29840F352447BF0C82 /* DayCycle.swift in Sources */,
+				A92BFC138682E23891B24291 /* PhaseSky.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -384,6 +400,7 @@
 				78C2C40649DA6F250B988FD0 /* HourglassView.swift in Sources */,
 				B9C75F0B14C14D89F7FDBC4F /* TimerSettings.swift in Sources */,
 				586FC2073D22698C00CA93E0 /* DayCycle.swift in Sources */,
+				19193E1F336E595CDD32578C /* PhaseSky.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
