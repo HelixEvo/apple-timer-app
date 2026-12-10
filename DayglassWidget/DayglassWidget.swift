@@ -62,12 +62,31 @@ private struct HourglassTimeline: TimelineProvider {
 
 private struct HourglassWidgetView: View {
     @Environment(\.widgetFamily) private var family
+    @Environment(\.widgetRenderingMode) private var renderingMode
+    @Environment(\.showsWidgetContainerBackground) private var showsBackground
     let entry: HourglassEntry
 
+    private var showsSky: Bool {
+        renderingMode == .fullColor && showsBackground
+    }
+
+    private var ink: Color {
+        guard showsSky else { return .primary }
+        return entry.phase.isDay ? Color(red: 0.03, green: 0.10, blue: 0.19) : .white
+    }
+
+    private var secondaryInk: Color {
+        guard showsSky else { return .secondary }
+        return entry.phase.isDay
+            ? Color(red: 0.07, green: 0.18, blue: 0.28)
+            : Color(red: 0.82, green: 0.87, blue: 0.96)
+    }
+
     private var accent: Color {
-        entry.phase.isDay
-            ? Color(red: 1.00, green: 0.79, blue: 0.47)
-            : Color(red: 0.64, green: 0.83, blue: 1.00)
+        guard showsSky else { return .primary }
+        return entry.phase.isDay
+            ? Color(red: 0.07, green: 0.20, blue: 0.33)
+            : Color(red: 0.79, green: 0.88, blue: 1.00)
     }
 
     var body: some View {
@@ -78,16 +97,10 @@ private struct HourglassWidgetView: View {
                 medium
             }
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(ink)
         .containerBackground(for: .widget) {
-            ZStack {
-                Color(red: 0.035, green: 0.055, blue: 0.105)
-                RadialGradient(
-                    colors: [accent.opacity(0.21), .clear],
-                    center: .topTrailing,
-                    startRadius: 0,
-                    endRadius: 195
-                )
+            if showsSky {
+                PhaseSky(isDay: entry.phase.isDay, placement: .widget)
             }
         }
     }
@@ -102,11 +115,12 @@ private struct HourglassWidgetView: View {
                         .monospacedDigit()
                     Text("of day elapsed")
                         .font(.caption2)
-                        .foregroundStyle(.white.opacity(0.8))
+                        .foregroundStyle(secondaryInk)
                 }
                 .minimumScaleFactor(0.75)
                 .accessibilityElement(children: .combine)
                 glass
+                    .padding(.top, showsSky ? 12 : 0)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
             nextTransition
@@ -128,7 +142,7 @@ private struct HourglassWidgetView: View {
                         .lineLimit(1)
                     Text("until midnight")
                         .font(.caption)
-                        .foregroundStyle(.white.opacity(0.8))
+                        .foregroundStyle(secondaryInk)
                     Spacer(minLength: 4)
                     nextTransition
                         .font(.caption.weight(.medium))
@@ -136,6 +150,7 @@ private struct HourglassWidgetView: View {
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
                 glass
+                    .padding(.top, showsSky ? geometry.size.height * 0.28 : 0)
                     .frame(width: geometry.size.width * 0.35)
             }
         }
