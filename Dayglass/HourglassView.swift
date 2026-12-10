@@ -25,9 +25,6 @@ struct HourglassView: View {
                 if elapsed > 0 {
                     GlassArt.drawSand(c, palette, upper: false, level: bottomLevel)
                 }
-                GlassArt.drawReflections(c)
-                GlassArt.drawCap(c, palette, top: true)
-                GlassArt.drawCap(c, palette, top: false)
             }
 
             if elapsed < 1 {
@@ -38,6 +35,14 @@ struct HourglassView: View {
                 } else {
                     stream(palette, end: bottomLevel, time: nil)
                 }
+            }
+
+            // Keep the falling sand inside the glass and behind the front lip of its base.
+            Canvas { context, size in
+                let c = GlassGeometry.fitted(context, size)
+                GlassArt.drawReflections(c)
+                GlassArt.drawCap(c, palette, top: true)
+                GlassArt.drawCap(c, palette, top: false)
             }
         }
         .accessibilityHidden(true)
@@ -56,16 +61,19 @@ private struct GlassPalette {
     let sand: [Color]
     let metal: [Color]
     let grain: Color
+    let grainEdge: Color
 
     init(isDay: Bool) {
         if isDay {
             sand = [0xA75E29, 0xF4C680, 0xEAB168, 0xD39349, 0x9E602F].map(glassColor)
             metal = [0x5B463A, 0xD0AE89, 0xF8E5C2, 0xB5916F, 0x8E715F, 0xD2B18F, 0x695245].map(glassColor)
-            grain = glassColor(0xF4C581)
+            grain = glassColor(0xFFD480)
+            grainEdge = glassColor(0x804619)
         } else {
             sand = [0x416888, 0xB7DDEF, 0x9FC5E2, 0x7D9CBF, 0x516B91].map(glassColor)
             metal = [0x39485C, 0x93A6BA, 0xD6E5ED, 0x8191A5, 0x5D6D80, 0xA7BAC9, 0x424C60].map(glassColor)
-            grain = glassColor(0xBFDAEE)
+            grain = glassColor(0xD8F2FF)
+            grainEdge = glassColor(0x456884)
         }
     }
 }
@@ -329,27 +337,60 @@ private enum GlassArt {
                                                   point(47, 0), point(202, 0)), lineWidth: 2.15)
     }
 
-    static func drawStream(_ c: GraphicsContext, _ p: GlassPalette, end: CGFloat, time: TimeInterval?) {
+    // Gaps between small groups of grains make the fall readable at 24 frames per second.
+    private static let releasePhases: [CGFloat] = [0, 0.045, 0.15, 0.26, 0.29, 0.43, 0.54, 0.60, 0.72, 0.84, 0.89]
+
+    static func drawStream(_ context: GraphicsContext, _ p: GlassPalette, end: CGFloat, time: TimeInterval?) {
         let start = GlassGeometry.neck - 1
-        let length = min(GlassGeometry.bottom, end) - start
+        let apex = min(GlassGeometry.bottom, end)
+        let length = apex - start
         guard length > 1 else { return }
+
+        var c = context
+        c.clip(to: GlassGeometry.bulb)
+        let centre = GlassGeometry.midX
         var thread = Path()
-        thread.move(to: point(125, start))
-        thread.addLine(to: point(125, start + length))
-        c.stroke(thread, with: linear([p.grain.opacity(0.86), p.grain.opacity(0.26), p.grain.opacity(0.48)],
-                                      point(125, start), point(125, start + length)), lineWidth: 0.95)
-        guard let time else { return }
-        let clock = CGFloat(time.truncatingRemainder(dividingBy: 1024))
-        let period: CGFloat = 0.5
-        let phase = clock.truncatingRemainder(dividingBy: period) / period
-        var grains = Path()
-        for i in 0..<22 {
-            let t = (CGFloat(i) / 22 + phase).truncatingRemainder(dividingBy: 1)
-            let drop = t * (0.36 + 0.64 * t)
-            let drift = sin(CGFloat(i) * 7.17) * (0.28 + drop * 0.55)
-            grains.addEllipse(in: CGRect(x: 124.55 + drift, y: start + length * drop,
-                                         width: 0.9, height: 0.62 + 0.76 * t))
+        thread.move(to: point(centre, start))
+        thread.addLine(to: point(centre, apex))
+        // A copper or blue edge keeps the fine central stream visible against either sky.
+        c.stroke(thread, with: .color(p.grainEdge.opacity(0.76)), lineWidth: 2.8)
+        c.stroke(thread, with: .color(p.grain.opacity(0.85)), lineWidth: 1.25)
+
+        let cycle: CGFloat = 1.25
+        let clock = CGFloat((time ?? 0.53).truncatingRemainder(dividingBy: Double(cycle)))
+        let fallTime = 0.86 * sqrt(length / (GlassGeometry.bottom - start))
+        let rollTime: CGFloat = 0.32
+        for (index, release) in releasePhases.enumerated() {
+            let age = (clock + cycle - cycle * release).truncatingRemainder(dividingBy: cycle)
+            let lane = CGFloat((index * 7) % 11 - 5) / 5
+            let landingX = 1.8 * lane
+            let landingY = apex + abs(landingX) * GlassGeometry.bottomSlope
+            let width: CGFloat = 2.0 + 0.38 * CGFloat(index % 3)
+            let position: CGPoint
+            let height: CGFloat
+            let opacity: Double
+
+            if age < fallTime {
+                let t = age / fallTime
+                let drop = t * (0.25 + 0.75 * t)
+                position = point(centre + lane * (0.55 * (1 - drop) + 1.8 * drop),
+                                 start + (landingY - start) * drop)
+                height = width * (0.90 + 0.62 * t)
+                opacity = 1
+            } else {
+                guard time != nil, age < fallTime + rollTime else { continue }
+                let t = (age - fallTime) / rollTime
+                let side: CGFloat = lane < 0 ? -1 : 1
+                let travel = (7 + CGFloat(index % 4) * 1.8) * t * (2 - t)
+                let offset = landingX + side * travel
+                let surface = apex + abs(offset) * GlassGeometry.bottomSlope
+                position = point(centre + offset, surface - 4 * t * (1 - t))
+                height = width * 0.85
+                opacity = Double(1 - t)
+            }
+            let grain = ellipse(position.x - width / 2, position.y - height / 2, width, height)
+            c.fill(grain, with: .color(p.grain.opacity(opacity)))
+            c.stroke(grain, with: .color(p.grainEdge.opacity(0.88 * opacity)), lineWidth: 0.7)
         }
-        c.fill(grains, with: .color(p.grain.opacity(0.93)))
     }
 }
