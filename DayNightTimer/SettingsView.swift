@@ -44,6 +44,8 @@ struct SettingsView: View {
                 } else {
                     locationSection
                 }
+
+                privacySection
             }
             .scrollContentBackground(.hidden)
             .background(Color(red: 0.052, green: 0.078, blue: 0.13))
@@ -79,6 +81,33 @@ struct SettingsView: View {
             if mode == .fixed { locator.cancel() }
         }
         .onDisappear { locator.cancel() }
+    }
+
+    private var privacySection: some View {
+        Section {
+            if let policy = URL(string: "https://github.com/HelixEvo/day-night-timer/blob/main/PRIVACY.md") {
+                Link("Privacy policy", destination: policy)
+            }
+            if let support = URL(string: "https://github.com/HelixEvo/day-night-timer/blob/main/SUPPORT.md") {
+                Link("Get support", destination: support)
+            }
+            if draft.latitude != nil {
+                Button("Clear saved location", role: .destructive) {
+                    locator.cancel()
+                    draft.latitude = nil
+                    draft.longitude = nil
+                    draft.mode = .fixed
+                }
+            }
+        } header: {
+            Text("Privacy and support")
+        } footer: {
+            if draft.latitude != nil {
+                Text("Clearing the location switches to Schedule. Tap Done to save.")
+            } else if settings.latitude != nil {
+                Text("Tap Done to clear the location for the app and widget, or Cancel to keep it.")
+            }
+        }
     }
 
     private var scheduleSection: some View {
@@ -158,7 +187,7 @@ private final class SunLocationLookup: NSObject, ObservableObject, CLLocationMan
         var message: String? {
             switch self {
             case .denied: return "Location access is off. Enable it in Settings or choose Schedule."
-            case .restricted: return "This iPad restricts location access. You can choose Schedule instead."
+            case .restricted: return "This device restricts location access. You can choose Schedule instead."
             case .unavailable: return "Couldn’t get a location. Try again or choose Schedule."
             case .idle, .working: return nil
             }
@@ -172,6 +201,7 @@ private final class SunLocationLookup: NSObject, ObservableObject, CLLocationMan
 
     func request() {
         cancel()
+        coordinate = nil
         state = .working
         let manager = CLLocationManager()
         self.manager = manager
