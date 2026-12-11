@@ -1,5 +1,6 @@
 """Capture native App Store images on a Mac with Xcode and an iOS Simulator runtime."""
 
+from datetime import datetime
 import json
 import os
 from pathlib import Path
@@ -75,8 +76,12 @@ def create_device(family, names):
 
 
 def capture(device, output, scene, clock, sizes):
-    sim("status_bar", device, "override", "--time", clock, "--batteryState", "charged",
-        "--batteryLevel", "100", "--wifiBars", "3")
+    # Xcode 26 requires an ISO 8601 timestamp, including the UTC offset.
+    stamp = datetime.now().astimezone().replace(hour=int(clock[:2]), minute=0, second=0, microsecond=0)
+    override = stamp.isoformat().replace("+00:00", "Z")
+    print(f"Opening {scene} at {override}")
+    sim("status_bar", device, "override", "--time", override)
+
     env = dict(os.environ, SIMCTL_CHILD_DNT_HOUR=clock[:2],
                SIMCTL_CHILD_DNT_SETTINGS=str(int(scene.startswith(("03", "04")))),
                SIMCTL_CHILD_DNT_SUN=str(int(scene.startswith("04"))))
@@ -109,6 +114,7 @@ def main():
             directory.mkdir()
             device = create_device(family, names)
             try:
+                print(f"Preparing {family} simulator")
                 sim("bootstatus", device, "-b")
                 sim("install", device, str(app))
                 for scene, clock in SCENES:
