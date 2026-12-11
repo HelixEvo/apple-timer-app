@@ -7,7 +7,7 @@ Day & Night Timer is a native SwiftUI day clock for iPad and iPhone running iOS 
 1. Open `DayNightTimer.xcodeproj` in Xcode 16 or later.
 2. Select the **DayNightTimer** scheme and an **iPad Simulator** destination. Press **⌘R**.
 3. In the app, open the sliders button to set when daytime and nighttime begin. The initial schedule uses 07:00 and 19:00 local time. Alternatively, select **Sunrise & sunset**, tap **Use current location**, then **Done**. The app calculates sun times on-device from the saved approximate location. Update the location after travelling.
-4. On the simulator or iPad Home Screen, touch and hold an empty area, choose **Edit → Add Widget** (or **+** on earlier releases), search for **Day & Night Timer** and select a size. Launch the app once first.
+4. On the simulator or iPad Home Screen, touch and hold an empty area, choose **Edit → Add Widget** (or **+** on earlier releases), search for **Day & Night Timer**, then choose **Simple Hourglass** for a visual-only face or **Day & Night Timer** for the detailed layout. Both offer small and medium sizes. Launch the app once first.
 
 For a quick visual comparison in Xcode, open `DayNightTimer/ContentView.swift` and show the Canvas. The two previews display midday and night.
 
@@ -22,7 +22,8 @@ For a quick visual comparison in Xcode, open `DayNightTimer/ContentView.swift` a
 
 - The app draws a live falling sand stream. The amount of sand in either chamber is based on local time, so closing and reopening the app catches up immediately.
 - Daytime shows a bright sky with a sun and clouds. Nighttime shows a crescent moon and stars. The full-colour widgets use the same scenes. The sand continues through both phases. Reduce Motion shows a still stream with the current fill level.
-- The small widget shows the fraction of the day elapsed. The medium widget adds a system-rendered countdown to midnight. Both show the next lighting change and use scheduled sand snapshots roughly every 15 minutes, with entries at midnight and at lighting transitions. iPadOS controls when it displays them.
+- **Simple Hourglass** shows the glass, the day or night sky and a clockwise ring around the glass. The ring and sand measure the same midnight-to-midnight interval. In tinted modes a sun or moon indicates the phase. VoiceOver reads the phase and the fraction of the day elapsed.
+- The detailed **Day & Night Timer** widget shows the fraction of the day elapsed in the small size and a countdown to midnight in the medium size. Both sizes show the next lighting change. Both widget styles use scheduled sand snapshots roughly every 15 minutes, with entries at midnight and at lighting transitions. iPadOS controls when it displays them.
 - No third-party packages, server or API keys are required.
 
 ## First App Store release
