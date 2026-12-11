@@ -1,6 +1,5 @@
 """Capture native App Store images on a Mac with Xcode and an iOS Simulator runtime."""
 
-from datetime import datetime
 import json
 import os
 from pathlib import Path
@@ -28,7 +27,7 @@ SCENES = [("01-Day", "12:00"), ("02-Night", "21:00"), ("03-Schedule", "12:00"),
 
 def sim(*args, **kwargs):
     return subprocess.check_output(["xcrun", "simctl", *args], text=True,
-                                   timeout=360, **kwargs).strip()
+                                   timeout=540, **kwargs).strip()
 
 
 def replace_once(path, before, after):
@@ -46,6 +45,10 @@ def build(work):
     replace_once(view, "let date = tick.date", """let date = Calendar.current.date(
                 bySettingHour: Int(ProcessInfo.processInfo.environment["DNT_HOUR"] ?? "") ?? 12,
                 minute: 0, second: 0, of: tick.date) ?? tick.date""")
+    # Hide the host's clock when the example time differs from the actual time.
+    replace_once(work / "DayNightTimer/DayNightTimerApp.swift",
+                 "ContentView(settings: $settings)",
+                 "ContentView(settings: $settings).statusBarHidden(true)")
     replace_once(view, "var showSettings = false",
                  'var showSettings = ProcessInfo.processInfo.environment["DNT_SETTINGS"] == "1"')
     replace_once(work / "DayNightTimer/SettingsView.swift",
@@ -53,6 +56,9 @@ def build(work):
                  """var initial = settings.wrappedValue
         if ProcessInfo.processInfo.environment["DNT_SUN"] == "1" { initial.mode = .sun }
         _draft = State(initialValue: initial)""")
+    replace_once(work / "DayNightTimer/SettingsView.swift",
+                 ".preferredColorScheme(.dark)",
+                 ".preferredColorScheme(.dark).statusBarHidden(true)")
     subprocess.run(["xcodebuild", "-quiet", "-project", "DayNightTimer.xcodeproj",
                     "-scheme", "DayNightTimer", "-configuration", "Debug",
                     "-destination", "generic/platform=iOS Simulator",
@@ -79,12 +85,7 @@ def create_device(family, names):
 
 
 def capture(device, output, scene, clock, sizes):
-    # Xcode 26 requires an ISO 8601 timestamp, including the UTC offset.
-    stamp = datetime.now().astimezone().replace(hour=int(clock[:2]), minute=0, second=0, microsecond=0)
-    override = stamp.isoformat().replace("+00:00", "Z")
-    print(f"Opening {scene} at {override}")
-    sim("status_bar", device, "override", "--time", override)
-
+    print(f"Opening {scene} at {clock}")
     env = dict(os.environ, SIMCTL_CHILD_DNT_HOUR=clock[:2],
                SIMCTL_CHILD_DNT_SETTINGS=str(int(scene.startswith(("03", "04")))),
                SIMCTL_CHILD_DNT_SUN=str(int(scene.startswith("04"))))
@@ -94,7 +95,10 @@ def capture(device, output, scene, clock, sizes):
         time.sleep(delay)
         for ext in ("png", "jpeg"):
             path = output / f"{scene}.{ext}"
-            sim("io", device, "screenshot", "--mask=ignored", f"--type={ext}", str(path))
+            try:
+                sim("io", device, "screenshot", "--mask=ignored", f"--type={ext}", str(path))
+            except subprocess.CalledProcessError:
+                sim("io", device, "screenshot", f"--type={ext}", str(path))
             data = subprocess.check_output(["sips", "-g", "pixelWidth", "-g", "pixelHeight",
                                             "-g", "hasAlpha", str(path)], text=True)
             props = dict(line.strip().split(": ", 1) for line in data.splitlines() if ": " in line)
