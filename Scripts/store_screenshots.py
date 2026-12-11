@@ -15,6 +15,9 @@ BUNDLE = "com.helixevo.daynighttimer"
 DEVICES = {
     "iPhone": (["iPhone 16 Pro", "iPhone 17 Pro", "iPhone 17", "iPhone 16", "iPhone 15 Pro"],
                {(1206, 2622), (1179, 2556)}),
+    "iPhone-Large": (["iPhone 16 Pro Max", "iPhone 17 Pro Max", "iPhone 16 Plus",
+                      "iPhone 15 Pro Max", "iPhone 15 Plus"],
+                     {(1320, 2868), (1290, 2796)}),
     "iPad": (["iPad Pro 13-inch (M4)", "iPad Pro 13-inch (M5)", "iPad Air 13-inch (M3)",
               "iPad Air 13-inch (M2)", "iPad Pro (12.9-inch) (6th generation)"],
              {(2064, 2752), (2048, 2732)}),
@@ -25,7 +28,7 @@ SCENES = [("01-Day", "12:00"), ("02-Night", "21:00"), ("03-Schedule", "12:00"),
 
 def sim(*args, **kwargs):
     return subprocess.check_output(["xcrun", "simctl", *args], text=True,
-                                   timeout=240, **kwargs).strip()
+                                   timeout=360, **kwargs).strip()
 
 
 def replace_once(path, before, after):
@@ -87,7 +90,7 @@ def capture(device, output, scene, clock, sizes):
                SIMCTL_CHILD_DNT_SUN=str(int(scene.startswith("04"))))
     sim("launch", "--terminate-running-process", device, BUNDLE,
         "-AppleLanguages", "(en-GB)", "-AppleLocale", "en_GB", env=env)
-    for delay in (5, 5, 8):
+    for delay in (12 if scene.startswith("01") else 7, 5, 8):
         time.sleep(delay)
         for ext in ("png", "jpeg"):
             path = output / f"{scene}.{ext}"
