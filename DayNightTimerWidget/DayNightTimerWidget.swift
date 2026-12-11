@@ -200,12 +200,12 @@ private struct HourglassWidgetView: View {
 }
 
 @main
-struct DayglassWidget: Widget {
+struct DayNightTimerWidget: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "DayglassWidget", provider: HourglassTimeline()) { entry in
+        StaticConfiguration(kind: "DayNightTimerWidget", provider: HourglassTimeline()) { entry in
             HourglassWidgetView(entry: entry)
         }
-        .configurationDisplayName("Dayglass")
+        .configurationDisplayName("Day & Night Timer")
         .description("Watch the day fill the hourglass and see when the light changes.")
         .supportedFamilies([.systemSmall, .systemMedium])
     }

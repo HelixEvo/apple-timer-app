@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct DayglassApp: App {
+struct DayNightTimerApp: App {
     @State private var settings = TimerSettings.load()
 
     var body: some Scene {

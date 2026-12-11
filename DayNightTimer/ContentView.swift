@@ -120,7 +120,7 @@ private struct DayDisplay: View {
                 .font(.title3.weight(.medium))
                 .foregroundStyle(tint)
                 .accessibilityHidden(true)
-            Text("Dayglass")
+            Text("Day & Night Timer")
                 .font(.system(.title2, design: .serif, weight: .medium))
             Spacer()
             Button(action: openSettings) {
@@ -131,7 +131,7 @@ private struct DayDisplay: View {
                     .background(.white.opacity(phase.isDay ? 0.38 : 0.07), in: Circle())
                     .overlay { Circle().strokeBorder(ink.opacity(0.16), lineWidth: 1) }
             }
-            .accessibilityLabel("Dayglass settings")
+            .accessibilityLabel("Day & Night Timer settings")
         }
     }
 

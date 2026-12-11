@@ -1,21 +1,21 @@
-# Dayglass
+# Day & Night Timer
 
-Dayglass is a native SwiftUI day clock for iPad and iPhone running iOS or iPadOS 17 or later. Sand moves from the upper chamber into the lower one throughout the local calendar day. On an ordinary day the lower chamber holds 25% of the sand at 06:00, 50% at noon and 75% at 18:00. It resets at midnight. On a clock-change day the calculation uses the actual time between the two local midnights.
+Day & Night Timer is a native SwiftUI day clock for iPad and iPhone running iOS or iPadOS 17 or later. Sand moves from the upper chamber into the lower one throughout the local calendar day. On an ordinary day the lower chamber holds 25% of the sand at 06:00, 50% at noon and 75% at 18:00. It resets at midnight. On a clock-change day the calculation uses the actual time between the two local midnights.
 
 ## Run on an iPad simulator
 
-1. Open `Dayglass.xcodeproj` in Xcode 16 or later.
-2. Select the **Dayglass** scheme and an **iPad Simulator** destination. Press **⌘R**.
-3. In the app, open the sliders button to set when daytime and nighttime begin. The initial schedule uses 07:00 and 19:00 local time. Alternatively, select **Sunrise & sunset**, tap **Use current location**, then **Done**. Dayglass calculates sun times on-device from the saved approximate location. Update the location after travelling.
-4. On the simulator or iPad Home Screen, touch and hold an empty area, choose **Edit → Add Widget** (or **+** on earlier releases), search for **Dayglass** and select a size. Launch the app once first.
+1. Open `DayNightTimer.xcodeproj` in Xcode 16 or later.
+2. Select the **DayNightTimer** scheme and an **iPad Simulator** destination. Press **⌘R**.
+3. In the app, open the sliders button to set when daytime and nighttime begin. The initial schedule uses 07:00 and 19:00 local time. Alternatively, select **Sunrise & sunset**, tap **Use current location**, then **Done**. The app calculates sun times on-device from the saved approximate location. Update the location after travelling.
+4. On the simulator or iPad Home Screen, touch and hold an empty area, choose **Edit → Add Widget** (or **+** on earlier releases), search for **Day & Night Timer** and select a size. Launch the app once first.
 
-For a quick visual comparison in Xcode, open `Dayglass/ContentView.swift` and show the Canvas. The two previews display midday and night.
+For a quick visual comparison in Xcode, open `DayNightTimer/ContentView.swift` and show the Canvas. The two previews display midday and night.
 
 ## Run on a physical iPad
 
-1. Select the blue **Dayglass** project, then the **project** itself under **PROJECT**. In **Build Settings**, search for `DAYGLASS_BUNDLE_ID` and replace `com.example.dayglass` with a unique identifier you control for both Debug and Release. The widget identifier and App Group derive from this setting.
-2. Under **TARGETS**, open **Signing & Capabilities** for **Dayglass** and **DayglassWidget**. Select the same development team on both targets and enable automatic signing.
-3. Confirm both targets have access to the same App Group, `group.<your bundle identifier>`. If the group needs registering, register it with your development team and assign it to both App IDs. The App Group shares lighting settings with the widget.
+1. Select the blue **DayNightTimer** project, then **DayNightTimer** under **PROJECT**. In **Build Settings**, find `DAY_NIGHT_TIMER_BUNDLE_ID`. It defaults to `com.helixevo.daynighttimer`. If your team cannot register that ID, choose a unique value for both Debug and Release before your first upload. The widget ID and App Group derive from this setting.
+2. Under **TARGETS**, open **Signing & Capabilities** for **DayNightTimer** and **DayNightTimerWidget**. Select the same development team on both targets and enable automatic signing.
+3. Confirm both targets have access to the same App Group (`group.com.helixevo.daynighttimer` by default). If the group needs registering, register it with your development team and assign it to both App IDs. The App Group shares lighting settings with the widget.
 4. Select the paired iPad as the run destination and press **⌘R**.
 
 ## App and widget behaviour
@@ -28,9 +28,9 @@ For a quick visual comparison in Xcode, open `Dayglass/ContentView.swift` and sh
 ## First App Store release
 
 1. Enrol in the [Apple Developer Program](https://developer.apple.com/programs/) and configure the bundle identifier, team and App Group as described above. Keep the chosen app identifier for later releases.
-2. In [App Store Connect](https://appstoreconnect.apple.com/apps), choose **Apps → + → New App**. Select **iOS** for this iPhone and iPad app, enter the display name, primary language and an internal SKU, and select the **Dayglass app** bundle identifier. The widget ships inside the app.
+2. In [App Store Connect](https://appstoreconnect.apple.com/apps), choose **Apps → + → New App**. Select **iOS** for this iPhone and iPad app, enter **Day & Night Timer** as the name, choose a primary language and internal SKU, and select the bundle identifier for the **DayNightTimer** app target. The widget ships inside the app.
 3. Publish a privacy policy, enter its URL under **App Privacy**, and add an accessible link to the same policy in the app. Describe the optional location, local storage and how users can remove their data. Complete the App Privacy questionnaire for the shipping build. Apple treats [data processed only on-device](https://developer.apple.com/app-store/app-privacy-details/) as outside its definition of collection.
 4. Test the release candidate on an iPad. Check each sky using the **Schedule** setting, then check both sizes of the Home Screen widget. For submission, build with Xcode 26 or later and the iOS/iPadOS 26 SDK or later. The minimum supported device OS can stay at 17. Check [Apple’s submission requirements](https://developer.apple.com/support/upcoming-requirements/) before a later release.
-5. In Xcode select the **Dayglass** scheme and **Any iOS Device (arm64)** or a connected iPad. Choose **Product → Archive**. In **Window → Organizer → Archives**, select that archive, choose **Distribute App → TestFlight & App Store** and follow the upload prompts. Once processing finishes, you can install the build on your iPad through TestFlight.
+5. In Xcode select the **DayNightTimer** scheme and **Any iOS Device (arm64)** or a connected iPad. Choose **Product → Archive**. In **Window → Organizer → Archives**, select that archive, choose **Distribute App → TestFlight & App Store** and follow the upload prompts. Once processing finishes, you can install the build on your iPad through TestFlight.
 6. In the App Store version record, select the processed build. Add the description, category, age-rating answers, review contact, support URL, price, availability, and [screenshots for the supported iPad and iPhone displays](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/). Day and night make a useful screenshot pair.
 7. Choose manual release if you want to control the launch. Select **Add for Review**, then **Submit for Review**. After approval, release the version from App Store Connect if you chose manual release.

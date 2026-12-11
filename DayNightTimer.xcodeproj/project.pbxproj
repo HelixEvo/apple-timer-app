@@ -6,9 +6,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		CC4F0C1926CA8F8690E2D883 /* DayglassApp.swift in Sources */ = {
+		CC4F0C1926CA8F8690E2D883 /* DayNightTimerApp.swift in Sources */ = {
 			isa = PBXBuildFile;
-			fileRef = 40BCE0A26594D46DCD46D902 /* DayglassApp.swift */;
+			fileRef = 40BCE0A26594D46DCD46D902 /* DayNightTimerApp.swift */;
 		};
 		1E8349CD4803B261A25F0370 /* ContentView.swift in Sources */ = {
 			isa = PBXBuildFile;
@@ -42,9 +42,9 @@
 			isa = PBXBuildFile;
 			fileRef = 2ACBF83D88CC7DB138EDCACF /* PrivacyInfo.xcprivacy */;
 		};
-		74C07C3D72CBE0357FF83955 /* DayglassWidget.swift in Sources */ = {
+		74C07C3D72CBE0357FF83955 /* DayNightTimerWidget.swift in Sources */ = {
 			isa = PBXBuildFile;
-			fileRef = 41AF2FDF0050DDFAB61A9E14 /* DayglassWidget.swift */;
+			fileRef = 41AF2FDF0050DDFAB61A9E14 /* DayNightTimerWidget.swift */;
 		};
 		78C2C40649DA6F250B988FD0 /* HourglassView.swift in Sources */ = {
 			isa = PBXBuildFile;
@@ -66,9 +66,9 @@
 			isa = PBXBuildFile;
 			fileRef = 2ACBF83D88CC7DB138EDCACF /* PrivacyInfo.xcprivacy */;
 		};
-		58C42235D0C0676D50F76786 /* DayglassWidget.appex in Embed App Extensions */ = {
+		58C42235D0C0676D50F76786 /* DayNightTimerWidget.appex in Embed App Extensions */ = {
 			isa = PBXBuildFile;
-			fileRef = FA178C53C41EDC25BEB07885 /* DayglassWidget.appex */;
+			fileRef = FA178C53C41EDC25BEB07885 /* DayNightTimerWidget.appex */;
 			settings = {
 				ATTRIBUTES = (
 					RemoveHeadersOnCopy,
@@ -83,7 +83,7 @@
 			containerPortal = DDC179DD9C4E92F2537F2120 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = A63FD96E91F433F6EA3B401D;
-			remoteInfo = DayglassWidget;
+			remoteInfo = DayNightTimerWidget;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -94,7 +94,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				58C42235D0C0676D50F76786 /* DayglassWidget.appex in Embed App Extensions */,
+				58C42235D0C0676D50F76786 /* DayNightTimerWidget.appex in Embed App Extensions */,
 			);
 			name = "Embed App Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -102,10 +102,10 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		40BCE0A26594D46DCD46D902 /* DayglassApp.swift */ = {
+		40BCE0A26594D46DCD46D902 /* DayNightTimerApp.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
-			path = DayglassApp.swift;
+			path = DayNightTimerApp.swift;
 			sourceTree = "<group>";
 		};
 		3A4B397BBB88E7262774648D /* ContentView.swift */ = {
@@ -132,10 +132,10 @@
 			path = Assets.xcassets;
 			sourceTree = "<group>";
 		};
-		13F72A28DF33F6A9928CF3CC /* Dayglass.entitlements */ = {
+		13F72A28DF33F6A9928CF3CC /* DayNightTimer.entitlements */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = text.plist.entitlements;
-			path = Dayglass.entitlements;
+			path = DayNightTimer.entitlements;
 			sourceTree = "<group>";
 		};
 		705AF9C66202254732B8A17A /* Info.plist */ = {
@@ -168,16 +168,16 @@
 			path = PrivacyInfo.xcprivacy;
 			sourceTree = "<group>";
 		};
-		41AF2FDF0050DDFAB61A9E14 /* DayglassWidget.swift */ = {
+		41AF2FDF0050DDFAB61A9E14 /* DayNightTimerWidget.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
-			path = DayglassWidget.swift;
+			path = DayNightTimerWidget.swift;
 			sourceTree = "<group>";
 		};
-		C50F93235401873ACD9ABE8B /* DayglassWidget.entitlements */ = {
+		C50F93235401873ACD9ABE8B /* DayNightTimerWidget.entitlements */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = text.plist.entitlements;
-			path = DayglassWidget.entitlements;
+			path = DayNightTimerWidget.entitlements;
 			sourceTree = "<group>";
 		};
 		0D27A8D68C241BB002C827D1 /* Info.plist */ = {
@@ -186,18 +186,18 @@
 			path = Info.plist;
 			sourceTree = "<group>";
 		};
-		264B37C4C57A9C95E140A2AB /* Dayglass.app */ = {
+		264B37C4C57A9C95E140A2AB /* DayNightTimer.app */ = {
 			isa = PBXFileReference;
 			explicitFileType = wrapper.application;
 			includeInIndex = 0;
-			path = Dayglass.app;
+			path = DayNightTimer.app;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
-		FA178C53C41EDC25BEB07885 /* DayglassWidget.appex */ = {
+		FA178C53C41EDC25BEB07885 /* DayNightTimerWidget.appex */ = {
 			isa = PBXFileReference;
 			explicitFileType = "wrapper.app-extension";
 			includeInIndex = 0;
-			path = DayglassWidget.appex;
+			path = DayNightTimerWidget.appex;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
 /* End PBXFileReference section */
@@ -218,18 +218,18 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		9F007489E54BD2352AF2155B /* Dayglass */ = {
+		9F007489E54BD2352AF2155B /* DayNightTimer */ = {
 			isa = PBXGroup;
 			children = (
-				40BCE0A26594D46DCD46D902 /* DayglassApp.swift */,
+				40BCE0A26594D46DCD46D902 /* DayNightTimerApp.swift */,
 				3A4B397BBB88E7262774648D /* ContentView.swift */,
 				C82FD505C469CCA026E5CB3D /* HourglassView.swift */,
 				8FD64773063B96C5FBB3A500 /* SettingsView.swift */,
 				88F08365B3B64080B642212E /* Assets.xcassets */,
-				13F72A28DF33F6A9928CF3CC /* Dayglass.entitlements */,
+				13F72A28DF33F6A9928CF3CC /* DayNightTimer.entitlements */,
 				705AF9C66202254732B8A17A /* Info.plist */,
 			);
-			path = Dayglass;
+			path = DayNightTimer;
 			sourceTree = "<group>";
 		};
 		E4737FBE415F953E9C5BBC24 /* Shared */ = {
@@ -243,21 +243,21 @@
 			path = Shared;
 			sourceTree = "<group>";
 		};
-		8190D6B8E75FFEC0F2091F95 /* DayglassWidget */ = {
+		8190D6B8E75FFEC0F2091F95 /* DayNightTimerWidget */ = {
 			isa = PBXGroup;
 			children = (
-				41AF2FDF0050DDFAB61A9E14 /* DayglassWidget.swift */,
-				C50F93235401873ACD9ABE8B /* DayglassWidget.entitlements */,
+				41AF2FDF0050DDFAB61A9E14 /* DayNightTimerWidget.swift */,
+				C50F93235401873ACD9ABE8B /* DayNightTimerWidget.entitlements */,
 				0D27A8D68C241BB002C827D1 /* Info.plist */,
 			);
-			path = DayglassWidget;
+			path = DayNightTimerWidget;
 			sourceTree = "<group>";
 		};
 		E61865DC6F14C5791E70B216 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				264B37C4C57A9C95E140A2AB /* Dayglass.app */,
-				FA178C53C41EDC25BEB07885 /* DayglassWidget.appex */,
+				264B37C4C57A9C95E140A2AB /* DayNightTimer.app */,
+				FA178C53C41EDC25BEB07885 /* DayNightTimerWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -265,9 +265,9 @@
 		7F1A820CE3E98780D488725C /* Main Group */ = {
 			isa = PBXGroup;
 			children = (
-				9F007489E54BD2352AF2155B /* Dayglass */,
+				9F007489E54BD2352AF2155B /* DayNightTimer */,
 				E4737FBE415F953E9C5BBC24 /* Shared */,
-				8190D6B8E75FFEC0F2091F95 /* DayglassWidget */,
+				8190D6B8E75FFEC0F2091F95 /* DayNightTimerWidget */,
 				E61865DC6F14C5791E70B216 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -275,9 +275,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		38210F8DBA4517F7CF668405 /* Dayglass */ = {
+		38210F8DBA4517F7CF668405 /* DayNightTimer */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 9A7C7F812579618754BFA115 /* Build configuration list for PBXNativeTarget "Dayglass" */;
+			buildConfigurationList = 9A7C7F812579618754BFA115 /* Build configuration list for PBXNativeTarget "DayNightTimer" */;
 			buildPhases = (
 				F4A07570F5A0866A0F841154 /* Sources */,
 				B26166F7BBBFC74CCF88CFE6 /* Frameworks */,
@@ -288,14 +288,14 @@
 			dependencies = (
 				6CBD656B0001CCF5D54E5BE0 /* PBXTargetDependency */,
 			);
-			name = Dayglass;
-			productName = Dayglass;
-			productReference = 264B37C4C57A9C95E140A2AB /* Dayglass.app */;
+			name = DayNightTimer;
+			productName = DayNightTimer;
+			productReference = 264B37C4C57A9C95E140A2AB /* DayNightTimer.app */;
 			productType = "com.apple.product-type.application";
 		};
-		A63FD96E91F433F6EA3B401D /* DayglassWidget */ = {
+		A63FD96E91F433F6EA3B401D /* DayNightTimerWidget */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 65AB52217D9FEB9ADB44F2A5 /* Build configuration list for PBXNativeTarget "DayglassWidget" */;
+			buildConfigurationList = 65AB52217D9FEB9ADB44F2A5 /* Build configuration list for PBXNativeTarget "DayNightTimerWidget" */;
 			buildPhases = (
 				C11BD006484C22009BC7369A /* Sources */,
 				4AB7B52A93ABD8525D359E20 /* Frameworks */,
@@ -303,9 +303,9 @@
 			);
 			buildRules = ();
 			dependencies = ();
-			name = DayglassWidget;
-			productName = DayglassWidget;
-			productReference = FA178C53C41EDC25BEB07885 /* DayglassWidget.appex */;
+			name = DayNightTimerWidget;
+			productName = DayNightTimerWidget;
+			productReference = FA178C53C41EDC25BEB07885 /* DayNightTimerWidget.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
@@ -338,7 +338,7 @@
 					};
 				};
 			};
-			buildConfigurationList = BBBD3086147F8B128F0CA554 /* Build configuration list for PBXProject "Dayglass" */;
+			buildConfigurationList = BBBD3086147F8B128F0CA554 /* Build configuration list for PBXProject "DayNightTimer" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -351,8 +351,8 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				38210F8DBA4517F7CF668405 /* Dayglass */,
-				A63FD96E91F433F6EA3B401D /* DayglassWidget */,
+				38210F8DBA4517F7CF668405 /* DayNightTimer */,
+				A63FD96E91F433F6EA3B401D /* DayNightTimerWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -382,7 +382,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				CC4F0C1926CA8F8690E2D883 /* DayglassApp.swift in Sources */,
+				CC4F0C1926CA8F8690E2D883 /* DayNightTimerApp.swift in Sources */,
 				1E8349CD4803B261A25F0370 /* ContentView.swift in Sources */,
 				66C23D965E8F8A3B040FAB8E /* HourglassView.swift in Sources */,
 				EDE9EF8C667BF1FB70901AE8 /* SettingsView.swift in Sources */,
@@ -396,7 +396,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				74C07C3D72CBE0357FF83955 /* DayglassWidget.swift in Sources */,
+				74C07C3D72CBE0357FF83955 /* DayNightTimerWidget.swift in Sources */,
 				78C2C40649DA6F250B988FD0 /* HourglassView.swift in Sources */,
 				B9C75F0B14C14D89F7FDBC4F /* TimerSettings.swift in Sources */,
 				586FC2073D22698C00CA93E0 /* DayCycle.swift in Sources */,
@@ -409,7 +409,7 @@
 /* Begin PBXTargetDependency section */
 		6CBD656B0001CCF5D54E5BE0 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = A63FD96E91F433F6EA3B401D /* DayglassWidget */;
+			target = A63FD96E91F433F6EA3B401D /* DayNightTimerWidget */;
 			targetProxy = 3F4D899F9A8C436FF5D93161 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -422,8 +422,8 @@
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CURRENT_PROJECT_VERSION = 1;
-				DAYGLASS_APP_GROUP = "group.$(DAYGLASS_BUNDLE_ID)";
-				DAYGLASS_BUNDLE_ID = com.example.dayglass;
+				DAY_NIGHT_TIMER_APP_GROUP = "group.$(DAY_NIGHT_TIMER_BUNDLE_ID)";
+				DAY_NIGHT_TIMER_BUNDLE_ID = com.helixevo.daynighttimer;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_LANGUAGE = en;
 				ENABLE_TESTABILITY = YES;
@@ -452,8 +452,8 @@
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CURRENT_PROJECT_VERSION = 1;
-				DAYGLASS_APP_GROUP = "group.$(DAYGLASS_BUNDLE_ID)";
-				DAYGLASS_BUNDLE_ID = com.example.dayglass;
+				DAY_NIGHT_TIMER_APP_GROUP = "group.$(DAY_NIGHT_TIMER_BUNDLE_ID)";
+				DAY_NIGHT_TIMER_BUNDLE_ID = com.helixevo.daynighttimer;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_LANGUAGE = en;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -476,15 +476,15 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = Dayglass/Dayglass.entitlements;
+				CODE_SIGN_ENTITLEMENTS = DayNightTimer/DayNightTimer.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = Dayglass/Info.plist;
+				INFOPLIST_FILE = DayNightTimer/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(DAYGLASS_BUNDLE_ID)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DAY_NIGHT_TIMER_BUNDLE_ID)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Debug;
@@ -494,15 +494,15 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = Dayglass/Dayglass.entitlements;
+				CODE_SIGN_ENTITLEMENTS = DayNightTimer/DayNightTimer.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = Dayglass/Info.plist;
+				INFOPLIST_FILE = DayNightTimer/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(DAYGLASS_BUNDLE_ID)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DAY_NIGHT_TIMER_BUNDLE_ID)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Release;
@@ -511,16 +511,16 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
-				CODE_SIGN_ENTITLEMENTS = DayglassWidget/DayglassWidget.entitlements;
+				CODE_SIGN_ENTITLEMENTS = DayNightTimerWidget/DayNightTimerWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = DayglassWidget/Info.plist;
+				INFOPLIST_FILE = DayNightTimerWidget/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(DAYGLASS_BUNDLE_ID).widget";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DAY_NIGHT_TIMER_BUNDLE_ID).widget";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 			};
@@ -530,16 +530,16 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
-				CODE_SIGN_ENTITLEMENTS = DayglassWidget/DayglassWidget.entitlements;
+				CODE_SIGN_ENTITLEMENTS = DayNightTimerWidget/DayNightTimerWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = DayglassWidget/Info.plist;
+				INFOPLIST_FILE = DayNightTimerWidget/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(DAYGLASS_BUNDLE_ID).widget";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DAY_NIGHT_TIMER_BUNDLE_ID).widget";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 			};
@@ -548,7 +548,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		BBBD3086147F8B128F0CA554 /* Build configuration list for PBXProject "Dayglass" */ = {
+		BBBD3086147F8B128F0CA554 /* Build configuration list for PBXProject "DayNightTimer" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				97A5600BFE7D45350E0D90F2 /* Debug */,
@@ -557,7 +557,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		9A7C7F812579618754BFA115 /* Build configuration list for PBXNativeTarget "Dayglass" */ = {
+		9A7C7F812579618754BFA115 /* Build configuration list for PBXNativeTarget "DayNightTimer" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				C1CB6FD3802AC386B6294E82 /* Debug */,
@@ -566,7 +566,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		65AB52217D9FEB9ADB44F2A5 /* Build configuration list for PBXNativeTarget "DayglassWidget" */ = {
+		65AB52217D9FEB9ADB44F2A5 /* Build configuration list for PBXNativeTarget "DayNightTimerWidget" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				FA3150018B81DE2A6D5A2F0F /* Debug */,
