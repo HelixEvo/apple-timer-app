@@ -1,6 +1,11 @@
 name: App Store screenshots
 on:
   workflow_dispatch:
+    inputs:
+      alternate_runner:
+        description: Use the Intel Mac pool if the usual Mac queue is busy
+        type: boolean
+        default: false
   push:
     branches: [agent/store-screenshots]
     paths:
@@ -12,14 +17,19 @@ permissions:
 
 jobs:
   screenshots:
-    runs-on: macos-26
+    runs-on: ${{ (inputs.alternate_runner || github.event_name == 'push') && 'macos-15-intel' || 'macos-26' }}
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
       - name: Capture the app in iPhone and iPad simulators
-        run: python3 -u Scripts/store_screenshots.py
+        run: |
+          if [[ -d /Applications/Xcode_26.3.app && "$(uname -m)" == x86_64 ]]; then
+            export DEVELOPER_DIR=/Applications/Xcode_26.3.app/Contents/Developer
+          fi
+          xcodebuild -version
+          python3 -u Scripts/store_screenshots.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: Day-Night-Timer-App-Store
