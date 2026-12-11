@@ -61,10 +61,13 @@ private struct HourglassTimeline: TimelineProvider {
 }
 
 private struct HourglassWidgetView: View {
+    enum Layout { case detailed, simple }
+
     @Environment(\.widgetFamily) private var family
     @Environment(\.widgetRenderingMode) private var renderingMode
     @Environment(\.showsWidgetContainerBackground) private var showsBackground
     let entry: HourglassEntry
+    let layout: Layout
 
     private var showsSky: Bool {
         renderingMode == .fullColor && showsBackground
@@ -91,10 +94,15 @@ private struct HourglassWidgetView: View {
 
     var body: some View {
         Group {
-            if family == .systemSmall {
-                small
-            } else {
-                medium
+            switch layout {
+            case .simple:
+                simpleFace
+            case .detailed:
+                if family == .systemSmall {
+                    small
+                } else {
+                    medium
+                }
             }
         }
         .foregroundStyle(ink)
@@ -103,6 +111,46 @@ private struct HourglassWidgetView: View {
                 PhaseSky(isDay: entry.phase.isDay, placement: .widget)
             }
         }
+    }
+
+    private var simpleFace: some View {
+        GeometryReader { geometry in
+            let size = geometry.size
+            let shortSide = min(size.width, size.height)
+            let compact = family == .systemSmall
+            let diameter = shortSide * (compact ? 0.78 : 0.86)
+            let lineWidth = max(3, diameter * 0.037)
+
+            ZStack {
+                Circle()
+                    .strokeBorder(ink.opacity(0.24), lineWidth: lineWidth)
+                if entry.progress > 0 {
+                    Circle()
+                        .inset(by: lineWidth / 2)
+                        .trim(from: 0, to: CGFloat(entry.progress))
+                        .stroke(accent, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
+                        .rotationEffect(.degrees(-90))
+                        .widgetAccentable()
+                }
+                glass.frame(width: diameter * 0.62, height: diameter * 0.86)
+            }
+            .frame(width: diameter, height: diameter)
+            // In a square, leave the upper trailing corner clear for the sun or moon.
+            .position(x: size.width * (compact ? 0.44 : 0.50),
+                      y: size.height * (compact ? 0.55 : 0.50))
+
+            if !showsSky {
+                Image(systemName: entry.phase.isDay ? "sun.max.fill" : "moon.stars.fill")
+                    .font(.system(size: shortSide * 0.16, weight: .semibold))
+                    .foregroundStyle(.primary)
+                    .widgetAccentable()
+                    .position(x: size.width * 0.82, y: size.height * 0.21)
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(entry.phase.isDay ? "Daytime" : "Nighttime")
+        .accessibilityValue(Text("\(entry.progress, format: .percent.precision(.fractionLength(0)).rounded(rule: .down)) of the day elapsed"))
+        .accessibilityAddTraits(.isImage)
     }
 
     private var small: some View {
@@ -200,13 +248,32 @@ private struct HourglassWidgetView: View {
 }
 
 @main
+struct DayNightTimerWidgets: WidgetBundle {
+    var body: some Widget {
+        DayNightTimerWidget()
+        SimpleHourglassWidget()
+    }
+}
+
 struct DayNightTimerWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "DayNightTimerWidget", provider: HourglassTimeline()) { entry in
-            HourglassWidgetView(entry: entry)
+            HourglassWidgetView(entry: entry, layout: .detailed)
         }
         .configurationDisplayName("Day & Night Timer")
         .description("Watch the day fill the hourglass and see when the light changes.")
         .supportedFamilies([.systemSmall, .systemMedium])
+    }
+}
+
+private struct SimpleHourglassWidget: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: "DayNightTimerSimpleHourglass", provider: HourglassTimeline()) { entry in
+            HourglassWidgetView(entry: entry, layout: .simple)
+        }
+        .configurationDisplayName("Simple Hourglass")
+        .description("See day or night at a glance. The ring fills as the day passes.")
+        .supportedFamilies([.systemSmall, .systemMedium])
+        .contentMarginsDisabled()
     }
 }
