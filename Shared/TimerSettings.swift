@@ -12,11 +12,13 @@ struct TimerSettings: Codable, Equatable {
     var latitude: Double?
     var longitude: Double?
 
-    private static let settingsKey = "dayglass.settings.v1"
+    private static let settingsKey = "daynighttimer.settings.v1"
 
     private static var defaults: UserDefaults {
-        let group = Bundle.main.object(forInfoDictionaryKey: "DayglassAppGroup") as? String
-        return UserDefaults(suiteName: group ?? "group.com.example.dayglass") ?? .standard
+        guard let group = Bundle.main.object(forInfoDictionaryKey: "DayNightTimerAppGroup") as? String else {
+            return .standard
+        }
+        return UserDefaults(suiteName: group) ?? .standard
     }
 
     static func load() -> TimerSettings {
